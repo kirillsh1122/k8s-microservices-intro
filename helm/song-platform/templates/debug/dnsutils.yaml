@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: dnsutils
+  namespace: {{ .Values.namespace }}
+spec:
+  containers:
+  - name: dnsutils
+    image: {{ .Values.image.repository }}/agnhost:2.39
+    imagePullPolicy: IfNotPresent
+  restartPolicy: Always
