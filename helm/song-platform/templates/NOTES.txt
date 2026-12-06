@@ -1,0 +1,7 @@
+Application deployed in the namespace: {{ .Values.namespace }}
+Application version: {{ .Chart.AppVersion }}
+
+song service replicas: {{ .Values.songDeployment.replicaCount }}
+resource service replicas: {{ .Values.resourceDeployment.replicaCount }}
+
+container registry: {{ .Values.image.repository }}
