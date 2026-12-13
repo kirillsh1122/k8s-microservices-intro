@@ -5,3 +5,5 @@ song service replicas: {{ .Values.songDeployment.replicaCount }}
 resource service replicas: {{ .Values.resourceDeployment.replicaCount }}
 
 container registry: {{ .Values.image.repository }}
+
+networking type: {{ .Values.networking.type }}
