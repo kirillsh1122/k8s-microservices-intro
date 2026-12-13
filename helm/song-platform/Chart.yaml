@@ -1,0 +1,16 @@
+apiVersion: v2
+name: song-platform
+version: "1.0.0"
+description: |-
+  Microservice song platform for song storage and metadata extraction.
+type: application
+sources:
+  - "https://github.com/kirillsh1122/k8s-microservices-intro"
+maintainers:
+  - name: "Kiryl"
+    email: "ksh@gmail.com"
+appVersion: "v2.0.0"
+deprecated: false
+annotations:
+  test_env: k3s
+  requirements.storage.provisioner: "rancher.io/local-path"

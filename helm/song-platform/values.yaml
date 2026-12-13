@@ -1,0 +1,11 @@
+namespace: k8s-program
+
+image:
+  repository: "k8s-java-private-registry.local:5000"
+
+resourceDeployment:
+  replicaCount: 2
+
+songDeployment:
+  replicaCount: 2
+
