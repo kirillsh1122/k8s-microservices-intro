@@ -1,9 +1,15 @@
 apiVersion: v1
 kind: Service
 metadata:
+  {{- if eq .Values.networking.type "gateway" }}
+  labels:
+    app: song-ms-svc
+  name: song-ms-svc
+  {{- else  }}
   labels:
     app: song-ms-np-svc
   name: song-ms-np-svc
+  {{- end }}
   namespace: {{ .Values.namespace }}
 spec:
   ports:
@@ -11,9 +17,13 @@ spec:
     port: 8080
     protocol: TCP
     targetPort: 8080
+    {{- if eq .Values.networking.type "nodeport" }}
     nodePort: 30081
+    {{- end }}
   selector:
     app: song-ms-deployment
+  {{- if eq .Values.networking.type "gateway" }}
+  type: ClusterIP
+  {{- else }}
   type: NodePort
-status:
-  loadBalancer: {}
+  {{- end }}

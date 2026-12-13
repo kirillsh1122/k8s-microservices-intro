@@ -9,3 +9,5 @@ resourceDeployment:
 songDeployment:
   replicaCount: 2
 
+networking:
+  type: nodeport

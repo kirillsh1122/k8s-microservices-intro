@@ -5,7 +5,7 @@ data:
   RESOURCES_MS_NAME: resources-ms
   RESOURCES_MS_PORT: "8080"
   SONGS_MS_PORT: "8080"
-  SONGS_MS_URL: song-ms-np-svc.{{ .Values.namespace }}.svc.cluster.local
+  SONGS_MS_URL: {{ if eq .Values.networking.type "gateway" -}} song-ms-svc {{- else -}} song-ms-np-svc {{- end }}.{{ .Values.namespace }}.svc.cluster.local
 kind: ConfigMap
 metadata:
   name: resource-ms-cm

@@ -1,0 +1,27 @@
+{{ if eq .Values.networking.type "gateway" }}
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: songs-httproute
+  namespace: {{ .Values.namespace }}
+spec:
+  parentRefs:
+  - name: traefik-gateway
+  hostnames:
+  - "www.song-platform.com"
+  rules:
+  - matches:
+    - path:
+        type: PathPrefix
+        value: /songs
+    backendRefs:
+    - name: song-ms-svc
+      port: 8080
+  - matches:
+    - path:
+        type: PathPrefix
+        value: /resources
+    backendRefs:
+    - name: resource-ms-svc
+      port: 8080
+{{ end }}
